@@ -14,6 +14,9 @@ concurrency:
 
 jobs:
   test:
+    # Pinned: toolchains_llvm 17.0.6's ld.lld needs the host's libxml2.so.2,
+    # which ubuntu-26.04 (ubuntu-latest) lacks. Return to ubuntu-latest when
+    # https://github.com/filmil/bazel_rules_nvc/issues/115 is fixed.
     runs-on: ubuntu-24.04
     steps:
       - name: Setup bazel
