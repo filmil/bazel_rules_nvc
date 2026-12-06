@@ -12,7 +12,7 @@ jobs:
   # anything get committed since the last release? -- and every job below
   # hangs off the answer.
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
@@ -43,6 +43,9 @@ jobs:
   tag:
     needs: check
     if: ${{ needs.check.outputs.changed == 'true' }}
+    # Pinned: toolchains_llvm 17.0.6's ld.lld needs the host's libxml2.so.2,
+    # which ubuntu-26.04 (ubuntu-latest) lacks. Return to ubuntu-latest when
+    # https://github.com/filmil/bazel_rules_nvc/issues/115 is fixed.
     runs-on: ubuntu-24.04
     outputs:
       tag_name: ${{ steps.tag_version.outputs.new_tag }}
